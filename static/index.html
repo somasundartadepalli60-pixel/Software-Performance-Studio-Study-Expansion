@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Software Performance Studio</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div><small>PERFORMANCE ENGINEERING / VIRTUAL LAB</small><h1>Software Performance Studio</h1><p>Model workloads. Find bottlenecks. Compare optimizations.</p></div><span class="tag">LOCAL SIMULATION</span><a href="/study">Study workbench</a></header>
+<main>
+<section class="panel"><h2>Workload configuration</h2><div class="presets"><button data-preset="steady">Balanced</button><button data-preset="burst">Traffic spike</button><button data-preset="ramp">Growth</button></div>
+<form id="config"><div class="fields">
+<label>Duration (ticks)<input name="ticks" type="number" min="1" max="300" value="60" required></label>
+<label>Requests per tick<input name="traffic" type="number" min="0" max="500" value="30" required></label>
+<label>Workers<input name="workers" type="number" min="1" max="32" value="3" required></label>
+<label>Capacity per worker<input name="capacity" type="number" min="1" max="100" value="10" required></label>
+<label>Database capacity<input name="db_capacity" type="number" min="1" max="1000" value="20" required></label>
+<label>Cache hit probability (%)<input name="cache" type="number" min="0" max="100" value="0" required></label>
+<label>Queue limit<input name="queue_limit" type="number" min="0" max="5000" value="150" required></label>
+<label>Maximum workers<input name="max_workers" type="number" min="1" max="32" value="8" required></label>
+<label>Traffic pattern<select name="pattern"><option>steady</option><option>burst</option><option>ramp</option><option>random</option></select></label>
+<label>Random seed<input name="seed" type="number" min="0" max="2147483647" value="42" required></label>
+<label class="check"><input name="autoscale" type="checkbox"> Enable autoscaling</label>
+</div><div class="actions"><button type="submit" class="primary">Run simulation</button><button type="button" id="compare">Compare optimizations</button><button type="button" id="export" disabled>Export JSON</button><button type="button" id="csv" disabled>Export CSV</button></div></form><p id="status" role="status">Configure a workload to begin.</p></section>
+<section class="metrics" id="metrics" aria-live="polite"></section>
+<section class="panel"><h2>Workload timeline</h2><p class="muted">Requests per simulated tick • incoming, completed and backlog</p><canvas id="chart" width="1000" height="280" aria-label="Simulation timeline chart" role="img"></canvas><div class="legend">Incoming · Completed · Queued</div><label>Inspect tick <input id="tick" type="range" min="1" max="1" value="1" disabled></label><p id="inspection"></p></section>
+<section class="panel"><h2>Bottleneck analysis</h2><ul id="tips"><li>Run a simulation to generate recommendations.</li></ul></section>
+<section class="panel"><h2>Optimization comparison</h2><div class="scroll"><table><thead><tr><th>Strategy</th><th>Completed</th><th>Dropped</th><th>Pending</th><th>P95 ticks</th><th>Worker ticks</th></tr></thead><tbody id="comparison"></tbody></table></div></section>
+<section class="panel"><h2>Experiment history</h2><button id="refresh">Refresh history</button><div id="history"></div></section>
+</main><footer>Discrete-time educational model · Metrics are simulated, not production benchmarks.</footer></body></html>
